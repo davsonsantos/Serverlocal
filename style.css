@@ -1,0 +1,66 @@
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.spinner {
+    width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.1);
+    border-top-color: #f97316; border-radius: 50%;
+    animation: spin 0.6s linear infinite; display: inline-block;
+}
+.badge-running {
+    display: inline-flex; align-items: center; gap: 0.2rem;
+    font-size: 0.6rem; color: #22c55e;
+    background: rgba(34,197,94,0.1);
+    padding: 0.1rem 0.4rem; border-radius: 8px;
+}
+.badge-running::before {
+    content: ''; width: 5px; height: 5px;
+    border-radius: 50%; background: #22c55e;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+.stop { background-color: rgba(239,68,68,0.15) !important; color: #ef4444 !important; }
+.stop:hover:not(:disabled) { background-color: rgba(239,68,68,0.25) !important; }
+.modal-overlay {
+    display: none; position: fixed; z-index: 100;
+    inset: 0; background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+    background: #1a0a00; border-radius: 16px;
+    padding: 2rem; width: 90%; max-width: 440px;
+    border: 1px solid rgba(249,115,22,0.2);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+    animation: modalIn 0.2s ease;
+}
+.toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: #1a0a00; border: 1px solid rgba(249,115,22,0.3);
+    border-radius: 12px; padding: 0.8rem 1.2rem;
+    font-size: 0.85rem; color: #e0e0e0;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    animation: toastIn 0.3s ease; z-index: 200;
+    max-width: 450px;
+}
+.toast.error { border-color: #ef4444; }
+.toast pre { font-size: 0.75rem; color: #9ca3af; margin-top: 0.4rem; overflow-x: auto; }
+.cmd-box {
+    background: rgba(0,0,0,0.3); border-radius: 8px;
+    padding: 0.6rem; font-family: 'Consolas', monospace;
+    font-size: 0.75rem; color: #f97316; word-break: break-all;
+    margin-top: 0.4rem; cursor: pointer; border: 1px solid rgba(249,115,22,0.1);
+    position: relative;
+}
+.cmd-box:hover { border-color: rgba(249,115,22,0.3); }
+.cmd-box .copy-hint {
+    position: absolute; top: 0.3rem; right: 0.5rem;
+    font-size: 0.6rem; color: #6b7280; font-family: inherit;
+}
